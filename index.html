@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hasil Kurasi</title>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 20px auto;
+      max-width: 800px;
+      background-color: #f8fafc;
+      color: #334155;
+      padding: 0 15px;
+    }
+
+    header {
+      background: white;
+      text-align: center;
+      margin-bottom: 25px;
+      padding: 25px 20px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border: 1px solid #e2e8f0;
+    }
+
+    .logo-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .logo-group img {
+      height: 45px;
+      object-fit: contain;
+    }
+
+    #logoHeader { height: 55px; }
+
+    h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 4px 0;
+      color: #1e293b;
+    }
+
+    .sub-header-line {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin: 2px 0;
+    }
+
+    .muted {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    @media (min-width: 600px) {
+      .controls {
+        flex-direction: row;
+        align-items: center;
+      }
+      .controls select { flex: 1; }
+      .controls button { min-width: 160px; }
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #3b82f6;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #2563eb;
+    }
+
+    .content-item {
+      cursor: pointer;
+      padding: 15px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .content-item:hover {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      transform: translateY(-2px);
+    }
+
+    .content-item b {
+      color: #1e293b;
+      font-size: 1.05rem;
+    }
+
+    .content-item small {
+      color: #64748b;
+      display: block;
+      margin-top: 5px;
+    }
+
+    .card {
+      background: white;
+      border-top: 4px solid #3b82f6;
+      padding: 25px;
+      margin-top: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px -2px rgba(0,0,0,0.1);
+    }
+
+    .jawaban {
+      background-color: #f8fafc;
+      border-left: 3px solid #cbd5e1;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-group">
+    <img id="logoHeader" src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg">
+    <img src="https://kemendikdasmen.go.id/kem_base/static/src/img/ramah.png">
+  </div>
+
+  <h1>Kurasi Media Pembelajaran Interaktif Jilid 2</h1>
+  <div class="sub-header-line">Direktorat Sekolah Dasar</div>
+  <div class="sub-header-line">Kementerian Pendidikan Dasar dan Menengah</div>
+  <div class="muted">Pilih kreator untuk melihat hasil kurasi</div>
+
+  <div class="controls">
+    <select id="creator"></select>
+    <button class="btn btn-primary" onclick="loadContents()">Lihat Hasil Kurasi</button>
+  </div>
+</header>
+
+<div id="contentList"></div>
+<div id="detail"></div>
+
+<script>
+/* ================== GANTI DENGAN URL WEB APP ANDA ================== */
+const API_URL = "https://script.google.com/macros/s/AKfycbx0U94YJUKABMde2BA9PDhcA5IrZ8Dh9RluFlh4pc4yMJb6rROH3fkMTZlqRpsGtPzqmg/exec";
+
+/* ================== LOAD KREATOR ================== */
+async function loadCreators() {
+  const res = await fetch(`${API_URL}?action=creators`);
+  const data = await res.json();
+
+  const s = document.getElementById('creator');
+  s.innerHTML = '<option value="">-- pilih kreator --</option>';
+  data.forEach(n => s.innerHTML += `<option>${n}</option>`);
+}
+
+/* ================== LOAD KONTEN ================== */
+async function loadContents() {
+  const creator = document.getElementById('creator').value;
+  if (!creator) return alert('Pilih kreator terlebih dahulu');
+
+  const div = document.getElementById('contentList');
+  div.innerHTML = '<p>Memuat konten...</p>';
+  document.getElementById('detail').innerHTML = '';
+
+  const res = await fetch(`${API_URL}?action=contents&creator=${encodeURIComponent(creator)}`);
+  const data = await res.json();
+
+  div.innerHTML = '<h3>Daftar Konten</h3>';
+  data.forEach(d => {
+    div.innerHTML += `
+      <div class="content-item" onclick="loadDetail(${d.rowNumber})">
+        <b>${d.identitas.E}</b><br>
+        ${d.identitas.F} | ${d.identitas.G}
+        <small>Kurator: ${d.identitas.kurator}</small>
+      </div>`;
+  });
+}
+
+/* ================== LOAD DETAIL ================== */
+async function loadDetail(row) {
+  const detailDiv = document.getElementById('detail');
+  detailDiv.innerHTML = '<p>Memuat detail...</p>';
+  detailDiv.scrollIntoView({behavior: "smooth"});
+
+  const res = await fetch(`${API_URL}?action=detail&row=${row}`);
+  const data = await res.json();
+
+  detailDiv.innerHTML = `
+    <div class="card">
+      <p><b>Kreator:</b> ${data.identitas.kreator}</p>
+      <p><b>Kurator:</b> ${data.identitas.kurator}</p>
+      <p style="color:#3b82f6;font-size:1.1em">
+        <b>${data.identitas.E}</b><br>
+        ${data.identitas.F} | ${data.identitas.G}
+      </p>
+      <hr>
+      ${data.qa.map(q => `
+        <p><b>${q.pertanyaan}</b></p>
+        <div class="jawaban">
+          <div>• ${q.jawaban[0]}</div>
+          <div>• ${q.jawaban[1]}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ================== INIT ================== */
+loadCreators();
+</script>
+
+</body>
+</html>
