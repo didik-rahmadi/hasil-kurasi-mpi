@@ -6,15 +6,18 @@
   <title>Hasil Kurasi</title>
 
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      margin: 20px auto;
-      max-width: 800px;
-      background-color: #f8fafc;
+    /* --- CSS BARU (Clean Blue Theme) --- */
+    
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
+      margin: 20px auto; 
+      max-width: 800px; /* Sedikit diperlebar agar header controls muat */
+      background-color: #f8fafc; /* Putih keabu-abuan sangat muda */
       color: #334155;
       padding: 0 15px;
     }
 
+    /* --- HEADER (Struktur Baru) --- */
     header {
       background: white;
       text-align: center;
@@ -31,35 +34,45 @@
       align-items: center;
       gap: 15px;
       margin-bottom: 15px;
-      flex-wrap: wrap;
+      flex-wrap: wrap; 
     }
 
     .logo-group img {
-      height: 45px;
+      height: 45px; 
+      width: auto;
       object-fit: contain;
     }
 
-    #logoHeader { height: 55px; }
-
-    h1 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin: 4px 0;
-      color: #1e293b;
+    #logoHeader {
+      height: 55px; 
     }
 
-    .sub-header-line {
+    header h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 4px 0;
+      line-height: 1.3;
+    }
+
+    header .sub-header-line {
       font-size: 0.85rem;
       color: #64748b;
+      font-weight: 500;
       margin: 2px 0;
+      border: none; 
+      display: block; 
+      padding: 0;
     }
 
     .muted {
       color: #94a3b8;
       font-size: 0.9rem;
       margin-top: 10px;
+      margin-bottom: 5px;
     }
 
+    /* --- CONTROLS di dalam Header --- */
     .controls {
       display: flex;
       flex-direction: column;
@@ -74,16 +87,32 @@
         flex-direction: row;
         align-items: center;
       }
-      .controls select { flex: 1; }
-      .controls button { min-width: 160px; }
+      .controls select {
+        margin: 0;
+        flex: 1; /* Select ambil sisa ruang */
+      }
+      .controls button {
+        margin: 0;
+        width: auto;
+        min-width: 150px;
+      }
     }
 
+    /* Input & Button Styling */
     select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
+      background-color: white;
       font-size: 0.95rem;
+      color: #334155;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
     }
 
     .btn {
@@ -93,6 +122,9 @@
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.2s;
+      display: inline-block;
+      text-align: center;
     }
 
     .btn-primary {
@@ -104,54 +136,70 @@
       background-color: #2563eb;
     }
 
-    .content-item {
-      cursor: pointer;
-      padding: 15px;
+    /* List Item Styling */
+    .content-item { 
+      cursor: pointer; 
+      padding: 15px; 
       background: white;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       margin-bottom: 10px;
-      transition: 0.2s;
+      transition: all 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
     }
 
-    .content-item:hover {
-      background: #eff6ff;
+    .content-item:hover { 
+      background: #eff6ff; 
       border-color: #3b82f6;
       transform: translateY(-2px);
     }
-
+    
     .content-item b {
       color: #1e293b;
       font-size: 1.05rem;
     }
-
+    
     .content-item small {
       color: #64748b;
       display: block;
       margin-top: 5px;
     }
 
-    .card {
+    /* Detail Card Styling */
+    .card { 
       background: white;
-      border-top: 4px solid #3b82f6;
-      padding: 25px;
-      margin-top: 25px;
-      border-radius: 8px;
-      box-shadow: 0 4px 10px -2px rgba(0,0,0,0.1);
+      border: none;
+      border-top: 4px solid #3b82f6; 
+      padding: 25px; 
+      margin-top: 25px; 
+      border-radius: 8px; 
+      box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.1); 
     }
 
-    .jawaban {
-      background-color: #f8fafc;
-      border-left: 3px solid #cbd5e1;
-      padding: 12px;
+    .card p {
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+
+    .jawaban { 
+      margin-left: 0; 
+      padding: 15px;
+      background-color: #f8fafc; 
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-top: 8px;
+      border-left: 3px solid #cbd5e1;
     }
 
     hr {
-      border: none;
+      border: 0;
       border-top: 1px solid #e2e8f0;
       margin: 20px 0;
+    }
+    
+    h3 {
+      color: #334155;
+      font-size: 1.2rem;
+      margin-top: 0;
     }
   </style>
 </head>
@@ -159,19 +207,23 @@
 <body>
 
 <header>
-  <div class="logo-group">
-    <img id="logoHeader" src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg">
-    <img src="https://kemendikdasmen.go.id/kem_base/static/src/img/ramah.png">
+  <div>
+    <div class="logo-group">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg/1200px-Logo_of_Ministry_of_Education_and_Culture_of_Republic_of_Indonesia.svg.png" id="logoHeader" alt="Logo Kemendikbud">
+      <img src="https://trigger.id/wp-content/uploads/2025/05/pendidikan-1024x452.png" class="logo-side" alt="Logo Pendidikan">
+      <img src="https://kemendikdasmen.go.id/kem_base/static/src/img/ramah.png" class="logo-side" alt="Logo Ramah Anak">
+      <img src="https://cdn-sdotid.adg.id/images/70b5e75c-f103-4e51-9b76-432a91d07494_980x382.png" class="logo-side" alt="Logo Lainnya">
+    </div>
+    <h1>Kurasi Media Pembelajaran Interaktif Jilid 2</h1>
+    <h1>Direktorat Sekolah Dasar</h1>
+    <h2 class="sub-header-line">Direktorat Jenderal Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Menengah</h2>
+    <h2 class="sub-header-line">Kementerian Pendidikan Dasar dan Menengah</h2>  
+    <div class="muted">Pilih kreator untuk melihat hasil kurasi.</div>
   </div>
-
-  <h1>Kurasi Media Pembelajaran Interaktif Jilid 2</h1>
-  <div class="sub-header-line">Direktorat Sekolah Dasar</div>
-  <div class="sub-header-line">Kementerian Pendidikan Dasar dan Menengah</div>
-  <div class="muted">Pilih kreator untuk melihat hasil kurasi</div>
 
   <div class="controls">
     <select id="creator"></select>
-    <button class="btn btn-primary" onclick="loadContents()">Lihat Hasil Kurasi</button>
+    <button onclick="loadContents()" class="btn btn-primary">Lihat Hasil Kurasi</button>
   </div>
 </header>
 
